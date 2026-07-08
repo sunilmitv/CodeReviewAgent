@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: code-review-agent
+
+app:
+  workspace-path: ${java.io.tmpdir}/code-review-agent
+
+github:
+  token: ${GITHUB_TOKEN:}
+  api-url: https://api.github.com
+
+ai:
+  api-key: ${ANTHROPIC_API_KEY:}
+  model: claude-3-5-sonnet-20240620
+  temperature: 0.2
+  max-tokens: 4096
+
+analysis:
+  sonar-qube-url: ${SONARQUBE_URL:}
+  sonar-qube-token: ${SONARQUBE_TOKEN:}
+  spot-bugs-report-path: target/spotbugsXml.xml
+  owasp-report-path: target/dependency-check-report.xml
